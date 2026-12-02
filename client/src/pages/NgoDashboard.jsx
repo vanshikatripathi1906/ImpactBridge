@@ -354,7 +354,7 @@ export const NgoDashboard = () => {
           onClick={() => setActiveTab('campaigns')}
           className={`py-3.5 border-b-2 transition flex items-center gap-2 cursor-pointer ${
             activeTab === 'campaigns'
-              ? 'border-emerald-600 text-emerald-700'
+              ? 'border-[#2563eb] text-[#2563eb]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -366,7 +366,7 @@ export const NgoDashboard = () => {
           onClick={() => setActiveTab('applications')}
           className={`py-3.5 border-b-2 transition flex items-center gap-2 cursor-pointer ${
             activeTab === 'applications'
-              ? 'border-emerald-600 text-emerald-700'
+              ? 'border-[#2563eb] text-[#2563eb]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -380,11 +380,11 @@ export const NgoDashboard = () => {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {campaigns.map((camp) => (
-              <div key={camp._id} className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+              <div key={camp._id} className="bg-white rounded-3xl border border-slate-100/80 p-6 shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)] space-y-4">
                 <div className="flex items-start justify-between gap-4">
                   <img src={camp.coverImage} alt={camp.title} className="w-20 h-20 rounded-2xl object-cover shrink-0" />
                   <div className="flex-1">
-                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold text-[#2563eb] bg-blue-50 px-2.5 py-0.5 rounded-full">
                       {camp.causeArea}
                     </span>
                     <h3 className="text-base font-bold text-slate-900 mt-1 line-clamp-1 font-heading">{camp.title}</h3>
@@ -395,13 +395,13 @@ export const NgoDashboard = () => {
                 </div>
 
                 <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-emerald-600 rounded-full" style={{ width: `${Math.min(camp.percentFunded, 100)}%` }} />
+                  <div className="h-full bg-[#2563eb] rounded-full" style={{ width: `${Math.min(camp.percentFunded, 100)}%` }} />
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-slate-100">
                   <Link
                     to={`/campaigns/${camp._id}`}
-                    className="text-xs font-bold text-emerald-600 hover:underline"
+                    className="text-xs font-bold text-[#2563eb] hover:underline"
                   >
                     View Public Impact Tracker →
                   </Link>
@@ -469,7 +469,7 @@ export const NgoDashboard = () => {
                           <>
                             <button
                               onClick={() => handleReviewApplication(app._id, 'approved')}
-                              className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold cursor-pointer"
+                              className="px-2.5 py-1 bg-[#2563eb] hover:bg-blue-700 text-white rounded-lg text-[11px] font-bold cursor-pointer"
                             >
                               Approve
                             </button>
@@ -484,7 +484,7 @@ export const NgoDashboard = () => {
                         {app.status === 'approved' && !app.attendanceConfirmed && (
                           <button
                             onClick={() => handleConfirmAttendance(app._id)}
-                            className="px-3 py-1 bg-purple-700 hover:bg-purple-800 text-white rounded-lg text-[11px] font-bold cursor-pointer"
+                            className="px-3 py-1 bg-[#2563eb] hover:bg-blue-700 text-white rounded-lg text-[11px] font-bold cursor-pointer"
                           >
                             Confirm Hours & Issue Certificate
                           </button>
@@ -584,7 +584,7 @@ export const NgoDashboard = () => {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition"
+                className="w-full py-2.5 bg-[#2563eb] text-white rounded-xl font-bold hover:bg-blue-700 transition cursor-pointer"
               >
                 Publish Campaign to ImpactBridge
               </button>
@@ -665,7 +665,7 @@ export const NgoDashboard = () => {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition"
+                className="w-full py-2.5 bg-[#2563eb] text-white rounded-xl font-bold hover:bg-blue-700 transition cursor-pointer"
               >
                 Log Expense & Update Fund Tracker
               </button>
@@ -728,7 +728,7 @@ export const NgoDashboard = () => {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition"
+                className="w-full py-2.5 bg-[#2563eb] text-white rounded-xl font-bold hover:bg-blue-700 transition cursor-pointer"
               >
                 Add Milestone to Campaign
               </button>
@@ -805,7 +805,7 @@ export const NgoDashboard = () => {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition"
+                className="w-full py-2.5 bg-[#2563eb] text-white rounded-xl font-bold hover:bg-blue-700 transition cursor-pointer"
               >
                 Publish Progress Update to Donors
               </button>

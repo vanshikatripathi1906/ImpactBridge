@@ -28,8 +28,8 @@ export const UnauthorizedPage = ({ requiredRole }) => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-16">
-      <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-200 shadow-2xl text-center space-y-6">
+    <div className="min-h-screen bg-[#f3f6fa] flex items-center justify-center px-4 py-16">
+      <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-100 shadow-[0_4px_30px_-4px_rgba(0,0,0,0.06)] text-center space-y-6">
         <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto shadow-inner">
           <ShieldAlert className="w-8 h-8" />
         </div>
@@ -56,7 +56,7 @@ export const UnauthorizedPage = ({ requiredRole }) => {
             </div>
             <div className="flex justify-between text-slate-500">
               <span>Current Role:</span>
-              <span className="font-bold capitalize text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+              <span className="font-bold capitalize text-[#2563eb] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
                 {user.role}
               </span>
             </div>
@@ -67,7 +67,7 @@ export const UnauthorizedPage = ({ requiredRole }) => {
           {user && (
             <Link
               to={getDashboardPath(user.role)}
-              className="w-full py-3 px-4 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 rounded-xl font-bold text-xs bg-[#2563eb] hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-2"
             >
               <LayoutDashboard className="w-4 h-4" />
               <span>Go to My {user.role.toUpperCase()} Dashboard</span>
@@ -83,10 +83,10 @@ export const UnauthorizedPage = ({ requiredRole }) => {
           </button>
 
           <Link
-            to="/"
+            to="/login"
             className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 transition font-medium"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to Sign In
           </Link>
         </div>
       </div>

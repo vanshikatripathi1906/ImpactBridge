@@ -62,8 +62,8 @@ export const NgoDetailPage = () => {
       </div>
 
       {/* Banner & Profile Info */}
-      <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md">
-        <div className="h-48 sm:h-64 w-full bg-slate-900 relative">
+      <div className="bg-white rounded-3xl border border-slate-100/80 overflow-hidden shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)]">
+        <div className="h-48 sm:h-64 w-full bg-[#141b2d] relative">
           <img
             src={org.bannerImage || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80'}
             alt={org.name}
@@ -87,7 +87,7 @@ export const NgoDetailPage = () => {
                   </span>
                 )}
               </div>
-              <p className="text-xs sm:text-sm text-emerald-700 font-medium">{org.tagline}</p>
+              <p className="text-xs sm:text-sm text-[#2563eb] font-medium">{org.tagline}</p>
               <p className="text-xs text-slate-500">
                 Reg No: <span className="font-heading font-semibold text-slate-700">{org.registrationNumber}</span> • Section 80G Tax-Exempt
               </p>
@@ -96,7 +96,7 @@ export const NgoDetailPage = () => {
 
           <div className="flex items-center gap-4 text-xs text-slate-600">
             <span className="flex items-center gap-1">
-              <MapPin className="w-4 h-4 text-emerald-600" />
+              <MapPin className="w-4 h-4 text-[#2563eb]" />
               {org.address?.city}, {org.address?.country}
             </span>
           </div>
@@ -134,7 +134,7 @@ export const NgoDetailPage = () => {
       {/* Campaigns Section */}
       <div className="space-y-6">
         <h2 className="text-2xl font-bold text-slate-900 font-heading flex items-center gap-2">
-          <Heart className="w-6 h-6 text-emerald-600" />
+          <Heart className="w-6 h-6 text-[#2563eb]" />
           <span>Active Fundraising Campaigns ({campaigns.length})</span>
         </h2>
 
@@ -143,13 +143,13 @@ export const NgoDetailPage = () => {
             <Link
               key={camp._id}
               to={`/campaigns/${camp._id}`}
-              className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-lg transition space-y-3"
+              className="bg-white rounded-3xl border border-slate-100/80 p-5 shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.08)] transition space-y-3"
             >
-              <img src={camp.coverImage} alt={camp.title} className="w-full h-40 object-cover rounded-xl" />
+              <img src={camp.coverImage} alt={camp.title} className="w-full h-40 object-cover rounded-2xl" />
               <h4 className="text-sm font-bold text-slate-900 font-heading line-clamp-2">{camp.title}</h4>
               <div className="text-xs font-semibold text-slate-600 flex justify-between">
                 <span>₹{Number(camp.fundsRaised).toLocaleString('en-IN')} Raised</span>
-                <span className="text-emerald-600">{camp.percentFunded}%</span>
+                <span className="text-[#2563eb] font-bold">{camp.percentFunded}%</span>
               </div>
             </Link>
           ))}

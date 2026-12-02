@@ -83,16 +83,16 @@ export const ImpactTracker = ({ impactData, donorContribution }) => {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+    <div className="bg-white rounded-3xl shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)] border border-slate-100/80 overflow-hidden">
       {/* Signature Tracker Header */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-850 to-emerald-950 p-6 sm:p-8 text-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+      <div className="bg-[#141b2d] p-6 sm:p-8 text-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase tracking-wider flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" /> Signature Impact Tracker
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-blue-400" /> Signature Impact Tracker
               </span>
               <span className="text-xs text-slate-400">• Real-Time Verifiable Milestones</span>
             </div>
@@ -105,13 +105,13 @@ export const ImpactTracker = ({ impactData, donorContribution }) => {
           <div className="flex items-center gap-3">
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10 text-center min-w-[100px]">
               <span className="text-[11px] text-slate-300 uppercase block">Milestones</span>
-              <span className="text-lg font-bold text-emerald-400">
+              <span className="text-lg font-bold text-blue-400">
                 {completedMilestonesCount} / {milestones.length}
               </span>
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10 text-center min-w-[100px]">
               <span className="text-[11px] text-slate-300 uppercase block">Total Donors</span>
-              <span className="text-lg font-bold text-teal-300">{donorCount}</span>
+              <span className="text-lg font-bold text-emerald-300">{donorCount}</span>
             </div>
           </div>
         </div>
@@ -126,11 +126,11 @@ export const ImpactTracker = ({ impactData, donorContribution }) => {
                 <strong className="text-white">₹{fundsRaised.toLocaleString('en-IN')}</strong> of ₹
                 {fundingTarget.toLocaleString('en-IN')}
               </span>
-              <span className="text-emerald-400 font-bold">{percentFunded}%</span>
+              <span className="text-blue-400 font-bold">{percentFunded}%</span>
             </div>
             <div className="h-3 w-full bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700">
               <div
-                className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-700"
+                className="h-full bg-[#2563eb] rounded-full transition-all duration-700"
                 style={{ width: `${Math.min(percentFunded, 100)}%` }}
               />
             </div>
@@ -144,11 +144,11 @@ export const ImpactTracker = ({ impactData, donorContribution }) => {
                 <strong className="text-white">{completedMilestonesCount} completed</strong> (
                 {milestones.length - completedMilestonesCount} remaining)
               </span>
-              <span className="text-teal-400 font-bold">{milestoneProgressPercent}%</span>
+              <span className="text-emerald-400 font-bold">{milestoneProgressPercent}%</span>
             </div>
             <div className="h-3 w-full bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700">
               <div
-                className="h-full bg-gradient-to-r from-teal-500 to-cyan-400 rounded-full transition-all duration-700"
+                className="h-full bg-emerald-500 rounded-full transition-all duration-700"
                 style={{ width: `${Math.min(milestoneProgressPercent, 100)}%` }}
               />
             </div>
@@ -183,7 +183,7 @@ export const ImpactTracker = ({ impactData, donorContribution }) => {
           onClick={() => setActiveTab('milestones')}
           className={`py-4 border-b-2 transition flex items-center gap-2 cursor-pointer ${
             activeTab === 'milestones'
-              ? 'border-emerald-600 text-emerald-700'
+              ? 'border-[#2563eb] text-[#2563eb]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -195,7 +195,7 @@ export const ImpactTracker = ({ impactData, donorContribution }) => {
           onClick={() => setActiveTab('finances')}
           className={`py-4 border-b-2 transition flex items-center gap-2 cursor-pointer ${
             activeTab === 'finances'
-              ? 'border-emerald-600 text-emerald-700'
+              ? 'border-[#2563eb] text-[#2563eb]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -207,7 +207,7 @@ export const ImpactTracker = ({ impactData, donorContribution }) => {
           onClick={() => setActiveTab('updates')}
           className={`py-4 border-b-2 transition flex items-center gap-2 cursor-pointer ${
             activeTab === 'updates'
-              ? 'border-emerald-600 text-emerald-700'
+              ? 'border-[#2563eb] text-[#2563eb]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -411,7 +411,7 @@ export const ImpactTracker = ({ impactData, donorContribution }) => {
                       />
                       <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
                       <Bar dataKey="planned" fill="#94a3b8" name="Planned Allocation" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="spent" fill="#059669" name="Actual Spend Reported" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="spent" fill="#2563eb" name="Actual Spend Reported" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

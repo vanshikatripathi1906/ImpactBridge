@@ -22,7 +22,7 @@ export const VolunteerCard = ({ opportunity, onApply, hasApplied, isApplied }) =
   const fillPercent = Math.min(Math.round((filledSlots / availableSlots) * 100), 100);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+    <div className="bg-white rounded-3xl border border-slate-100/80 shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden flex flex-col group">
       {/* Cover Image & Badges */}
       <div className="h-48 w-full bg-slate-100 relative overflow-hidden">
         <img
@@ -40,7 +40,7 @@ export const VolunteerCard = ({ opportunity, onApply, hasApplied, isApplied }) =
         {/* Smart Match Score Badge (Differentiator!) */}
         {matchScore !== undefined && (
           <div
-            className="absolute top-3 right-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1 border border-white/20 group/tooltip"
+            className="absolute top-3 right-3 bg-[#2563eb] text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1 border border-white/20 group/tooltip"
             title={matchReasons.join(' • ')}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -77,13 +77,13 @@ export const VolunteerCard = ({ opportunity, onApply, hasApplied, isApplied }) =
             )}
           </div>
 
-          <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition font-heading line-clamp-2">
+          <h3 className="text-base font-bold text-slate-900 group-hover:text-[#2563eb] transition font-heading line-clamp-2">
             {title}
           </h3>
 
           {/* Match Explanation Tag (if volunteer) */}
           {matchReasons && matchReasons.length > 0 && (
-            <p className="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 mt-2 line-clamp-1 font-medium">
+            <p className="text-[11px] text-[#2563eb] bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100 mt-2 line-clamp-1 font-medium">
               ✓ {matchReasons[0]}
             </p>
           )}
@@ -115,7 +115,7 @@ export const VolunteerCard = ({ opportunity, onApply, hasApplied, isApplied }) =
             </div>
             <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full"
+                className="h-full bg-[#2563eb] rounded-full"
                 style={{ width: `${fillPercent}%` }}
               />
             </div>
@@ -129,7 +129,7 @@ export const VolunteerCard = ({ opportunity, onApply, hasApplied, isApplied }) =
                 ? 'bg-slate-100 text-slate-500 cursor-not-allowed'
                 : slotsLeft === 0
                 ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs hover:shadow-md shadow-emerald-600/20'
+                : 'bg-[#2563eb] hover:bg-blue-700 text-white shadow-xs hover:shadow-md shadow-blue-500/20'
             }`}
           >
             {alreadyApplied ? (

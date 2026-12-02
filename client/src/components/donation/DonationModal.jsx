@@ -75,22 +75,22 @@ export const DonationModal = ({ campaign, isOpen, onClose, onSuccess }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-white relative">
+        <div className="bg-[#141b2d] p-6 text-white relative">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white transition cursor-pointer"
+            className="absolute top-4 right-4 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/25 text-emerald-50 uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/20 text-blue-300 uppercase tracking-wider">
               Razorpay Sandbox Test Mode
             </span>
           </div>
           <h3 className="text-xl font-bold font-heading line-clamp-1">{campaign.title}</h3>
-          <p className="text-xs text-emerald-100 mt-1">
+          <p className="text-xs text-slate-300 mt-1">
             Organized by: <span className="font-semibold text-white">{campaign.organization?.name}</span>
           </p>
         </div>
@@ -114,9 +114,9 @@ export const DonationModal = ({ campaign, isOpen, onClose, onSuccess }) => {
                   type="button"
                   key={val}
                   onClick={() => handlePresetClick(val)}
-                  className={`py-2 px-1 text-sm font-bold rounded-xl border transition ${
+                  className={`py-2 px-1 text-sm font-bold rounded-xl border transition cursor-pointer ${
                     amount === val && !customAmount
-                      ? 'border-emerald-600 bg-emerald-50 text-emerald-700 shadow-xs'
+                      ? 'border-[#2563eb] bg-blue-50 text-[#2563eb] shadow-xs'
                       : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700'
                   }`}
                 >
@@ -148,9 +148,9 @@ export const DonationModal = ({ campaign, isOpen, onClose, onSuccess }) => {
                   type="button"
                   key={method}
                   onClick={() => setPaymentMethod(method)}
-                  className={`py-2 px-2 text-xs font-medium rounded-xl border text-center transition ${
+                  className={`py-2 px-2 text-xs font-medium rounded-xl border text-center transition cursor-pointer ${
                     paymentMethod.includes(method.split(' ')[0])
-                      ? 'border-emerald-600 bg-emerald-50 text-emerald-700 font-semibold'
+                      ? 'border-[#2563eb] bg-blue-50 text-[#2563eb] font-semibold'
                       : 'border-slate-200 hover:bg-slate-50 text-slate-600'
                   }`}
                 >
@@ -214,7 +214,7 @@ export const DonationModal = ({ campaign, isOpen, onClose, onSuccess }) => {
           <button
             type="submit"
             disabled={loading || amount <= 0}
-            className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg shadow-emerald-600/30 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+            className="w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-[#2563eb] hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <span className="flex items-center gap-2">

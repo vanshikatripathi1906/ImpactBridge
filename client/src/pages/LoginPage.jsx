@@ -5,7 +5,6 @@ import {
   Lock,
   Mail,
   ArrowRight,
-  ArrowLeft,
   Sparkles,
   AlertCircle,
   Eye,
@@ -283,20 +282,13 @@ export const LoginPage = () => {
           </form>
 
           {/* Footer Note */}
-          <div className="text-center pt-2 border-t border-slate-100 space-y-2">
+          <div className="text-center pt-2 border-t border-slate-100">
             <p className="text-xs text-slate-400">
               New to ImpactBridge?{' '}
               <Link to="/register" className="text-blue-600 font-bold hover:underline">
                 Create an account
               </Link>
             </p>
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Homepage</span>
-            </Link>
           </div>
         </div>
       </div>

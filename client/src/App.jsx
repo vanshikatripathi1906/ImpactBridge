@@ -1,11 +1,8 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { Navbar } from './components/common/Navbar';
-import { Footer } from './components/common/Footer';
 
 // Pages
-import { LandingPage } from './pages/LandingPage';
 import { CampaignsPage } from './pages/CampaignsPage';
 import { CampaignDetailPage } from './pages/CampaignDetailPage';
 import { VolunteerPage } from './pages/VolunteerPage';
@@ -26,7 +23,13 @@ import { NotificationsPage } from './pages/NotificationsPage';
 // Root Entry: Site opens directly to Login if not authenticated
 const RootRedirect = () => {
   const { user, loading } = useAuth();
-  if (loading) return null;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#f3f6fa] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#2563eb] border-t-transparent" />
+      </div>
+    );
+  }
   if (!user) return <Navigate to="/login" replace />;
   if (user.role === 'admin') return <Navigate to="/admin/dashboard" replace />;
   if (user.role === 'volunteer') return <Navigate to="/volunteer/dashboard" replace />;
@@ -37,7 +40,13 @@ const RootRedirect = () => {
 // Protected Route Wrapper with Strict Role Access Isolation
 const ProtectedRoute = ({ children, allowedRoles }) => {
   const { user, loading } = useAuth();
-  if (loading) return null;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#f3f6fa] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#2563eb] border-t-transparent" />
+      </div>
+    );
+  }
   if (!user) return <Navigate to="/login" replace />;
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     return <UnauthorizedPage requiredRole={allowedRoles[0]} />;
@@ -45,32 +54,24 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   return children;
 };
 
-// App Layout with unified modern experience
+// App Layout with unified post-login dashboard experience across the entire app
 const AppLayout = () => {
-  const location = useLocation();
-
-  // Show marketing navbar/footer on landing and root home pages
-  const isLandingPage = location.pathname === '/' || location.pathname === '/landing';
-
   return (
     <div className="min-h-screen flex flex-col bg-[#f3f6fa] text-slate-800 selection:bg-blue-500 selection:text-white">
-      {isLandingPage && <Navbar />}
       <main className="flex-1">
         <Routes>
-          {/* Site opens directly to Landing Page */}
-          <Route path="/" element={<LandingPage />} />
+          {/* Site opens directly to Login if unauthenticated, or Role Dashboard if authenticated */}
+          <Route path="/" element={<RootRedirect />} />
+          <Route path="/landing" element={<Navigate to="/" replace />} />
 
-          {/* Authentication Pages (No Navbar) */}
+          {/* Authentication Pages */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/login/:rolePortal" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
           {/* User Dashboards (Donor, Volunteer, NGO, Admin) */}
-          <Route
-            path="/dashboard"
-            element={<RootRedirect />}
-          />
+          <Route path="/dashboard" element={<RootRedirect />} />
           <Route
             path="/donor/dashboard"
             element={
@@ -130,8 +131,7 @@ const AppLayout = () => {
             }
           />
 
-          {/* Public & Explore Pages */}
-          <Route path="/landing" element={<LandingPage />} />
+          {/* Explore Pages (Unified Post-Login Layout) */}
           <Route path="/campaigns" element={<CampaignsPage />} />
           <Route path="/campaigns/:id" element={<CampaignDetailPage />} />
           <Route path="/volunteers" element={<VolunteerPage />} />
@@ -143,7 +143,6 @@ const AppLayout = () => {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      {isLandingPage && <Footer />}
     </div>
   );
 };

@@ -160,7 +160,7 @@ export const CampaignDetailPage = () => {
                 />
                 <div>
                   <span className="text-xs text-slate-400 block font-medium">Organized by</span>
-                  <span className="text-sm font-bold text-slate-800 group-hover:text-emerald-700 transition flex items-center gap-1">
+                  <span className="text-sm font-bold text-slate-800 group-hover:text-[#2563eb] transition flex items-center gap-1">
                     {campaign.organization?.name}
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   </span>
@@ -188,12 +188,12 @@ export const CampaignDetailPage = () => {
               </div>
 
               {/* Beneficiary Highlight */}
-              <div className="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-200/80 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+              <div className="bg-blue-50/70 rounded-2xl p-4 border border-blue-100 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-100 text-[#2563eb] flex items-center justify-center font-bold">
                   <Users className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-[#2563eb] uppercase tracking-wider block">
                     Target Beneficiary Group
                   </span>
                   <p className="text-xs font-semibold text-slate-800">{campaign.beneficiaryGroup}</p>
@@ -205,7 +205,7 @@ export const CampaignDetailPage = () => {
 
         {/* Right Col: Sticky Donation Card */}
         <div className="lg:sticky lg:top-24 space-y-6">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xl space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100/80 shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)] space-y-6">
             <div>
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
                 Total Funds Raised
@@ -223,11 +223,11 @@ export const CampaignDetailPage = () => {
               <div className="mt-3">
                 <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
                   <span>{campaign.donorCount} Supporters</span>
-                  <span className="text-emerald-600 font-bold">{campaign.percentFunded}% reached</span>
+                  <span className="text-[#2563eb] font-bold">{campaign.percentFunded}% reached</span>
                 </div>
-                <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-700"
+                    className="h-full bg-[#2563eb] rounded-full transition-all duration-700"
                     style={{ width: `${Math.min(campaign.percentFunded, 100)}%` }}
                   />
                 </div>
@@ -239,14 +239,14 @@ export const CampaignDetailPage = () => {
               <div>
                 <span className="text-slate-400 block text-[10px] uppercase font-semibold">Location</span>
                 <span className="font-bold text-slate-800 flex items-center gap-1 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                  <MapPin className="w-3.5 h-3.5 text-[#2563eb]" />
                   {campaign.location?.city}, {campaign.location?.state}
                 </span>
               </div>
               <div>
                 <span className="text-slate-400 block text-[10px] uppercase font-semibold">Deadline</span>
                 <span className="font-bold text-slate-800 flex items-center gap-1 mt-0.5">
-                  <Calendar className="w-3.5 h-3.5 text-teal-600" />
+                  <Calendar className="w-3.5 h-3.5 text-[#2563eb]" />
                   {new Date(campaign.deadline).toLocaleDateString('en-IN', {
                     day: 'numeric',
                     month: 'short',
@@ -259,7 +259,7 @@ export const CampaignDetailPage = () => {
             {/* Donate CTA */}
             <button
               onClick={() => setIsDonateOpen(true)}
-              className="w-full py-4 px-6 rounded-2xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xl shadow-emerald-600/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-4 px-6 rounded-2xl font-bold text-sm bg-[#2563eb] hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
             >
               <Heart className="w-4 h-4 fill-white" />
               <span>Contribute to this Project</span>

@@ -12,15 +12,15 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200 animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
         {/* Modal Actions Header */}
-        <div className="bg-slate-900 px-6 py-3 text-white flex items-center justify-between no-print">
+        <div className="bg-[#141b2d] px-6 py-3.5 text-white flex items-center justify-between no-print">
           <div className="flex items-center gap-2">
-            <CheckCircle className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs font-semibold text-emerald-300">Official Donation Receipt</span>
+            <CheckCircle className="w-4 h-4 text-blue-400" />
+            <span className="text-xs font-semibold text-blue-300">Official Donation Receipt</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[#2563eb] hover:bg-blue-700 text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / Save PDF</span>
@@ -37,10 +37,10 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
         {/* Printable Document Sheet */}
         <div id="printable-receipt" className="p-8 overflow-y-auto space-y-6 text-slate-800 bg-white">
           {/* Header */}
-          <div className="border-b-2 border-emerald-600 pb-5 flex items-start justify-between">
+          <div className="border-b-2 border-[#2563eb] pb-5 flex items-start justify-between">
             <div>
               <span className="text-xl font-extrabold text-slate-900 font-heading">
-                Impact<span className="text-emerald-600">Bridge</span>
+                Impact<span className="text-[#2563eb]">Bridge</span>
               </span>
               <p className="text-xs text-slate-500 mt-0.5">Social Impact & Transparency Foundation</p>
               <p className="text-[11px] text-slate-400">Reg. Section 12A / 80G Certified Non-Profit</p>
