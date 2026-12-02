@@ -101,7 +101,7 @@ exports.reviewNgoVerification = async (req, res) => {
       title: `Organization Verification Status: ${status.replace('_', ' ').toUpperCase()}`,
       message: `Your verification status was updated to "${status}". Notes: ${notes || 'Reviewed by admin team.'}`,
       type: 'verification_status',
-      link: '/ngo/profile',
+      link: '/ngo/dashboard',
     });
 
     res.json({ success: true, message: `Organization successfully marked as ${status}`, organization: org });

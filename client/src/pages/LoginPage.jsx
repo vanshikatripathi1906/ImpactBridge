@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   Lock,
   Mail,
   ArrowRight,
-  User,
+  ArrowLeft,
   Sparkles,
   AlertCircle,
   Eye,
@@ -19,6 +19,7 @@ import {
 export const LoginPage = () => {
   const { login, demoSwitch } = useAuth();
   const navigate = useNavigate();
+  const { rolePortal } = useParams();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -105,7 +106,9 @@ export const LoginPage = () => {
               type="button"
               onClick={() => handleQuickDemo('donor')}
               disabled={loading}
-              className="p-3 bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 rounded-2xl text-left transition-all cursor-pointer group"
+              className={`p-3 bg-slate-50 hover:bg-blue-50 border rounded-2xl text-left transition-all cursor-pointer group ${
+                rolePortal === 'donor' ? 'border-blue-500 ring-2 ring-blue-200 bg-blue-50/60' : 'border-slate-200/80 hover:border-blue-300'
+              }`}
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-xs shadow-xs">
@@ -125,7 +128,9 @@ export const LoginPage = () => {
               type="button"
               onClick={() => handleQuickDemo('volunteer')}
               disabled={loading}
-              className="p-3 bg-slate-50 hover:bg-purple-50 border border-slate-200/80 hover:border-purple-300 rounded-2xl text-left transition-all cursor-pointer group"
+              className={`p-3 bg-slate-50 hover:bg-purple-50 border rounded-2xl text-left transition-all cursor-pointer group ${
+                rolePortal === 'volunteer' ? 'border-purple-500 ring-2 ring-purple-200 bg-purple-50/60' : 'border-slate-200/80 hover:border-purple-300'
+              }`}
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center text-xs shadow-xs">
@@ -145,7 +150,9 @@ export const LoginPage = () => {
               type="button"
               onClick={() => handleQuickDemo('ngo')}
               disabled={loading}
-              className="p-3 bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 rounded-2xl text-left transition-all cursor-pointer group"
+              className={`p-3 bg-slate-50 hover:bg-emerald-50 border rounded-2xl text-left transition-all cursor-pointer group ${
+                rolePortal === 'ngo' ? 'border-emerald-500 ring-2 ring-emerald-200 bg-emerald-50/60' : 'border-slate-200/80 hover:border-emerald-300'
+              }`}
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-xs shadow-xs">
@@ -165,7 +172,9 @@ export const LoginPage = () => {
               type="button"
               onClick={() => handleQuickDemo('admin')}
               disabled={loading}
-              className="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 hover:border-slate-400 rounded-2xl text-left transition-all cursor-pointer group"
+              className={`p-3 bg-slate-50 hover:bg-slate-100 border rounded-2xl text-left transition-all cursor-pointer group ${
+                rolePortal === 'admin' ? 'border-amber-500 ring-2 ring-amber-200 bg-amber-50/50' : 'border-slate-200/80 hover:border-slate-400'
+              }`}
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center text-xs shadow-xs">
@@ -274,13 +283,20 @@ export const LoginPage = () => {
           </form>
 
           {/* Footer Note */}
-          <div className="text-center pt-2 border-t border-slate-100">
+          <div className="text-center pt-2 border-t border-slate-100 space-y-2">
             <p className="text-xs text-slate-400">
               New to ImpactBridge?{' '}
               <Link to="/register" className="text-blue-600 font-bold hover:underline">
                 Create an account
               </Link>
             </p>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Homepage</span>
+            </Link>
           </div>
         </div>
       </div>

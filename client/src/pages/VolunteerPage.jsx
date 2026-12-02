@@ -1,13 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 import { ImpactBridgeLayout } from '../components/layout/ImpactBridgeLayout';
 import { VolunteerCard } from '../components/volunteer/VolunteerCard';
 import { ApplyModal } from '../components/volunteer/ApplyModal';
-import { Users, Sparkles, Filter, Search, CheckCircle } from 'lucide-react';
+import { Users, Search, CheckCircle } from 'lucide-react';
 
 export const VolunteerPage = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [opportunities, setOpportunities] = useState([]);
   const [appliedIds, setAppliedIds] = useState(new Set());
   const [loading, setLoading] = useState(true);
@@ -25,23 +27,24 @@ export const VolunteerPage = () => {
     'Environment & Climate',
   ];
 
-  const fetchOpportunities = async () => {
+  const fetchOpportunities = useCallback(async (searchOverride) => {
     setLoading(true);
     try {
       const query = new URLSearchParams();
+      const term = searchOverride !== undefined ? searchOverride : search;
       if (selectedCause !== 'All') query.append('cause', selectedCause);
       if (selectedType !== 'All') query.append('locationType', selectedType);
-      if (search) query.append('search', search);
+      if (term) query.append('search', term);
 
       const data = await apiFetch(`/volunteers?${query.toString()}`);
       if (data.success) {
         setOpportunities(data.opportunities || []);
       }
 
-      if (user && user.role === 'volunteer') {
+      if (user && (user.role === 'volunteer' || user.role === 'donor')) {
         const appData = await apiFetch('/volunteers/my-applications');
         if (appData.success) {
-          const ids = new Set(appData.applications.map((a) => a.opportunity?._id || a.opportunity));
+          const ids = new Set((appData.applications || []).map((a) => a.opportunity?._id || a.opportunity));
           setAppliedIds(ids);
         }
       }
@@ -50,15 +53,31 @@ export const VolunteerPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedCause, selectedType, search, user]);
 
   useEffect(() => {
     fetchOpportunities();
   }, [selectedCause, selectedType, user]);
 
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    fetchOpportunities(search);
+  };
+
+  const handleApplyClick = (opp) => {
+    if (!user) {
+      navigate('/login/volunteer');
+      return;
+    }
+    setActiveOppToApply(opp);
+  };
+
   const handleApplySuccess = (application) => {
     setToastMessage('Application submitted successfully! The organization has been notified.');
-    setAppliedIds((prev) => new Set([...prev, application.opportunity]));
+    const oppId = application?.opportunity?._id || application?.opportunity || activeOppToApply?._id;
+    if (oppId) {
+      setAppliedIds((prev) => new Set([...prev, oppId]));
+    }
     setTimeout(() => setToastMessage(''), 4000);
   };
 
@@ -71,7 +90,7 @@ export const VolunteerPage = () => {
             <CheckCircle className="w-5 h-5 text-emerald-200" />
             <span>{toastMessage}</span>
           </div>
-          <button onClick={() => setToastMessage('')} className="text-white/80 hover:text-white">
+          <button onClick={() => setToastMessage('')} className="text-white/80 hover:text-white cursor-pointer">
             ✕
           </button>
         </div>
@@ -80,16 +99,28 @@ export const VolunteerPage = () => {
       {/* Filter & Search Bar */}
       <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)] border border-slate-100/80 space-y-4">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search by required skill, initiative, or location..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
-            />
-          </div>
+          <form onSubmit={handleSearchSubmit} className="relative flex-1 flex gap-2">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search by required skill, initiative, or location..."
+                value={search}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearch(val);
+                  if (val === '') fetchOpportunities('');
+                }}
+                className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-4 py-2.5 rounded-2xl bg-[#2563eb] hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer shrink-0"
+            >
+              Search
+            </button>
+          </form>
 
           <div className="flex items-center gap-2">
             <select
@@ -98,9 +129,9 @@ export const VolunteerPage = () => {
               className="text-xs font-bold bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-4 py-2.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="All">All Locations</option>
-              <option value="remote">Virtual / Remote</option>
-              <option value="on-site">On-Site Field</option>
-              <option value="hybrid">Hybrid</option>
+              <option value="Remote">Virtual / Remote</option>
+              <option value="On-site">On-Site Field</option>
+              <option value="Hybrid">Hybrid</option>
             </select>
           </div>
         </div>
@@ -140,8 +171,8 @@ export const VolunteerPage = () => {
             <VolunteerCard
               key={opp._id}
               opportunity={opp}
-              isApplied={appliedIds.has(opp._id)}
-              onApply={() => setActiveOppToApply(opp)}
+              hasApplied={appliedIds.has(opp._id)}
+              onApply={handleApplyClick}
             />
           ))
         )}

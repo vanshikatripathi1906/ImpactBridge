@@ -228,7 +228,7 @@ export const LandingPage = () => {
               {/* Sample Milestone Item with Photo */}
               <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700/60 flex items-center gap-3">
                 <img
-                  src="https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=200&q=80"
+                  src="https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=200&q=80"
                   alt="Field Evidence"
                   className="w-14 h-14 rounded-lg object-cover"
                 />

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Heart, Users, Building2, Mail, Lock, User, AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Heart, Users, Building2, Mail, Lock, User, AlertCircle, ArrowRight, ArrowLeft } from 'lucide-react';
 
 export const RegisterPage = () => {
   const { register } = useAuth();
@@ -252,13 +252,20 @@ export const RegisterPage = () => {
             </button>
           </form>
 
-          <div className="text-center pt-2 border-t border-slate-100">
+          <div className="text-center pt-2 border-t border-slate-100 space-y-2">
             <p className="text-xs text-slate-400">
               Already have an account?{' '}
               <Link to="/login" className="text-blue-600 font-bold hover:underline">
                 Sign in here
               </Link>
             </p>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Homepage</span>
+            </Link>
           </div>
         </div>
       </div>

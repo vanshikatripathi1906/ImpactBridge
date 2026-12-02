@@ -4,6 +4,7 @@ const morgan = require('morgan');
 const dotenv = require('dotenv');
 const path = require('path');
 const fs = require('fs');
+const mongoose = require('mongoose');
 const connectDB = require('./config/db');
 
 // Load environment variables
@@ -20,6 +21,29 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
 
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'online',
+    dbConnected: mongoose.connection.readyState === 1,
+    appName: 'ImpactBridge API Server',
+    version: '1.0.0',
+    timestamp: new Date(),
+  });
+});
+
+// Fast-fail API requests if MongoDB is disconnected instead of hanging on Mongoose buffering
+app.use('/api', (req, res, next) => {
+  if (req.path === '/health') return next();
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({
+      success: false,
+      message: 'Database connection unavailable. Serving client fallback mode.',
+    });
+  }
+  next();
+});
+
 // Mount Routes
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/campaigns', require('./routes/campaignRoutes'));
@@ -31,16 +55,6 @@ app.use('/api/updates', require('./routes/updateRoutes'));
 app.use('/api/ngos', require('./routes/ngoRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/stats', require('./routes/statsRoutes'));
-
-// Health check endpoint
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'online',
-    appName: 'ImpactBridge API Server',
-    version: '1.0.0',
-    timestamp: new Date(),
-  });
-});
 
 // Serve static client assets in production if built
 const clientDistPath = path.join(__dirname, '../../client/dist');

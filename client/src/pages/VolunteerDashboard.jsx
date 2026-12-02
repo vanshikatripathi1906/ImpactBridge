@@ -6,19 +6,14 @@ import {
   Award,
   Clock,
   CheckCircle,
-  FileText,
-  Calendar,
-  Sparkles,
-  MapPin,
   Printer,
-  ChevronRight,
   ShieldCheck,
-  Users,
+  X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const VolunteerDashboard = () => {
-  const { user, refreshUser } = useAuth();
+  const { user } = useAuth();
   const [applications, setApplications] = useState([]);
   const [stats, setStats] = useState({ totalApplications: 0, confirmedActivities: 0, confirmedHours: 0 });
   const [selectedCert, setSelectedCert] = useState(null);
@@ -160,7 +155,13 @@ export const VolunteerDashboard = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
-              {applications.length === 0 ? (
+              {loading ? (
+                <tr>
+                  <td colSpan={6} className="py-12 text-center text-slate-400 text-xs">
+                    Loading your service applications...
+                  </td>
+                </tr>
+              ) : applications.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-400 text-xs">
                     No applications submitted yet.{' '}
@@ -208,6 +209,80 @@ export const VolunteerDashboard = () => {
           </table>
         </div>
       </div>
+
+      {/* Verified Community Service Certificate Modal */}
+      {selectedCert && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200">
+            <div className="bg-slate-900 px-6 py-3.5 text-white flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Award className="w-4 h-4 text-amber-400" />
+                <span className="text-xs font-bold text-amber-300 uppercase tracking-wider">
+                  Official Community Service Certificate
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => window.print()}
+                  className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Print / Save PDF</span>
+                </button>
+                <button
+                  onClick={() => setSelectedCert(null)}
+                  className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-8 space-y-6 text-center bg-gradient-to-b from-emerald-50/40 to-white">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <span>Verified Volunteer Service</span>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-xs uppercase tracking-widest text-slate-400 font-bold">
+                  Certificate of Appreciation
+                </p>
+                <h3 className="text-2xl font-extrabold text-slate-900 font-heading">
+                  {user?.name || 'Volunteer Changemaker'}
+                </h3>
+                <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
+                  Has successfully completed{' '}
+                  <strong className="text-emerald-700">{selectedCert.hoursLogged || 24} verified service hours</strong>{' '}
+                  for <strong className="text-slate-900">{selectedCert.opportunity?.title}</strong> organized by{' '}
+                  <strong className="text-slate-900">
+                    {selectedCert.opportunity?.organization?.name || 'ImpactBridge Partner NGO'}
+                  </strong>.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-left">
+                <div>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase block">Verified Hours</span>
+                  <span className="font-bold text-slate-900">{selectedCert.hoursLogged || 24} Hours</span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase block">Confirmation Date</span>
+                  <span className="font-bold text-slate-900">
+                    {new Date(selectedCert.confirmedAt || selectedCert.createdAt).toLocaleDateString('en-IN')}
+                  </span>
+                </div>
+              </div>
+
+              {selectedCert.feedbackFromNGO && (
+                <p className="text-xs italic text-slate-600 bg-white p-3 rounded-xl border border-slate-200">
+                  “{selectedCert.feedbackFromNGO}”
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </ImpactBridgeLayout>
   );
 };

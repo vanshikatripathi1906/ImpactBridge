@@ -85,7 +85,7 @@ export const AdminDashboard = () => {
           </p>
           <div className="flex items-baseline justify-between">
             <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-heading">
-              ₹{Number(stats?.totalDonations || 12450000).toLocaleString('en-IN')}
+              ₹{Number(stats?.totalRaised ?? 1525000).toLocaleString('en-IN')}
             </span>
             <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
               <TrendingUp className="w-5 h-5 text-[#2563eb]" />
@@ -101,7 +101,7 @@ export const AdminDashboard = () => {
           </p>
           <div className="flex items-baseline justify-between">
             <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              {stats?.pendingVerifications || verifications.filter((v) => v.verificationStatus === 'pending').length || 2}
+              {stats?.pendingVerifications ?? verifications.filter((v) => v.verificationStatus === 'pending').length}
             </span>
             <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">
               <Clock className="w-5 h-5 text-amber-600" />
@@ -117,7 +117,7 @@ export const AdminDashboard = () => {
           </p>
           <div className="flex items-baseline justify-between">
             <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              {stats?.activeNGOs || 14}
+              {stats?.activeNGOs ?? stats?.totalNgos ?? verifications.length}
             </span>
             <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
               <Building2 className="w-5 h-5 text-emerald-600" />
@@ -204,7 +204,7 @@ export const AdminDashboard = () => {
                       )}
                     </td>
                     <td className="py-4 px-6 text-xs text-slate-600 font-medium">
-                      {(org.causesHandled || []).join(', ') || 'Community Welfare'}
+                      {(org.causesHandled || org.causeAreas || []).join(', ') || 'Community Welfare'}
                     </td>
                     <td className="py-4 px-6 text-right">
                       <div className="flex items-center justify-end gap-2">
@@ -227,6 +227,43 @@ export const AdminDashboard = () => {
               )}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      {/* AUDIT TRAIL LOGS */}
+      <div className="bg-white rounded-3xl shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)] border border-slate-100/80 overflow-hidden">
+        <div className="p-6 sm:p-7 border-b border-slate-100">
+          <h2 className="text-xl font-bold text-slate-900 tracking-tight font-heading">
+            Platform Governance & Audit Trail
+          </h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Immutable compliance actions across NGO accreditations, milestone escrow releases, and certificates.
+          </p>
+        </div>
+
+        <div className="divide-y divide-slate-100">
+          {auditLogs.length === 0 ? (
+            <div className="p-8 text-center text-xs text-slate-400">No audit records available yet.</div>
+          ) : (
+            auditLogs.map((log) => (
+              <div key={log._id} className="p-5 px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                      {log.action}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">
+                      by {log.performedBy?.name || 'System'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-700">{log.details}</p>
+                </div>
+                <span className="text-[11px] text-slate-400 shrink-0">
+                  {new Date(log.createdAt || log.timestamp || Date.now()).toLocaleDateString('en-IN')}
+                </span>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </ImpactBridgeLayout>

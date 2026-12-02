@@ -31,20 +31,24 @@ export const NgoDetailPage = () => {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent mx-auto" />
-      </div>
+      <ImpactBridgeLayout title="Organization Profile">
+        <div className="max-w-7xl mx-auto px-4 py-16 text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent mx-auto" />
+        </div>
+      </ImpactBridgeLayout>
     );
   }
 
   if (!org) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <h2 className="text-xl font-bold text-slate-800">Organization not found</h2>
-        <Link to="/ngos" className="text-emerald-600 hover:underline text-sm mt-2 inline-block">
-          Return to directory
-        </Link>
-      </div>
+      <ImpactBridgeLayout title="Organization Profile">
+        <div className="max-w-7xl mx-auto px-4 py-16 text-center">
+          <h2 className="text-xl font-bold text-slate-800">Organization not found</h2>
+          <Link to="/ngos" className="text-emerald-600 hover:underline text-sm mt-2 inline-block">
+            Return to directory
+          </Link>
+        </div>
+      </ImpactBridgeLayout>
     );
   }
 

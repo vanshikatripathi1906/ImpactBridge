@@ -358,7 +358,7 @@ export const Navbar = () => {
                           notifications.slice(0, 5).map((n) => (
                             <Link
                               key={n._id}
-                              to={n.link || '#'}
+                              to={n.link || '/notifications'}
                               onClick={() => setNotificationsOpen(false)}
                               className="block p-3 hover:bg-slate-50 transition text-left"
                             >

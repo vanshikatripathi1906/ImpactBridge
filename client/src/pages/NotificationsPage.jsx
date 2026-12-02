@@ -1,21 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ImpactBridgeLayout } from '../components/layout/ImpactBridgeLayout';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 import { Link } from 'react-router-dom';
 import {
   Bell,
   Heart,
   Award,
   CheckCircle2,
-  Clock,
   ShieldCheck,
   FileText,
-  AlertCircle,
   Trash2,
   Check,
-  Filter,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 
 export const NotificationsPage = () => {
@@ -174,10 +171,19 @@ export const NotificationsPage = () => {
   const [notifications, setNotifications] = useState(getInitialNotifications());
   const [filter, setFilter] = useState('all'); // 'all' | 'unread' | 'donation' | 'volunteer' | 'milestone'
 
+  useEffect(() => {
+    setNotifications(getInitialNotifications());
+  }, [user?.role, user?.email]);
+
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  const markAllRead = () => {
+  const markAllRead = async () => {
     setNotifications(notifications.map((n) => ({ ...n, read: true })));
+    try {
+      await apiFetch('/stats/notifications/mark-read', { method: 'PUT' });
+    } catch {
+      // ignore
+    }
   };
 
   const toggleRead = (id) => {

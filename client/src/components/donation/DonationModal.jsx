@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { apiFetch } from '../../utils/api';
 import { useAuth } from '../../context/AuthContext';
-import { X, Heart, ShieldCheck, CheckCircle2, CreditCard, Sparkles } from 'lucide-react';
+import { X, Heart, ShieldCheck } from 'lucide-react';
 
 export const DonationModal = ({ campaign, isOpen, onClose, onSuccess }) => {
-  const { user } = useAuth();
+  const { user, demoSwitch } = useAuth();
   const [amount, setAmount] = useState(1000);
   const [customAmount, setCustomAmount] = useState('');
   const [isAnonymous, setIsAnonymous] = useState(false);
@@ -39,6 +39,9 @@ export const DonationModal = ({ campaign, isOpen, onClose, onSuccess }) => {
     setLoading(true);
 
     try {
+      if (!user) {
+        await demoSwitch('donor');
+      }
       const data = await apiFetch('/donations', {
         method: 'POST',
         body: JSON.stringify({

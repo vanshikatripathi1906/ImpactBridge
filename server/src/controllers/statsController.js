@@ -63,7 +63,7 @@ exports.getImpactMapData = async (req, res) => {
 
     const opportunities = await VolunteerOpportunity.find({ status: 'open' })
       .populate('organization', 'name logo')
-      .select('title causeArea locationType location availableSlots filledSlots');
+      .select('title description causeArea locationType location availableSlots filledSlots timeCommitment coverImage');
 
     const mapPoints = [
       ...campaigns.map((c) => ({
@@ -81,7 +81,10 @@ exports.getImpactMapData = async (req, res) => {
         raised: c.fundsRaised,
         target: c.fundingTarget,
         percentFunded: c.percentFunded,
-        orgName: c.organization?.name,
+        orgName: c.organization?.name || 'Verified NGO',
+        status: 'Active Field Site',
+        metrics: 'Milestone Escrow Active',
+        beneficiaries: 'Local Community',
         link: `/campaigns/${c._id}`,
       })),
       ...opportunities.map((o) => ({
@@ -94,10 +97,15 @@ exports.getImpactMapData = async (req, res) => {
         latitude: o.location?.lat || 28.6139,
         longitude: o.location?.lng || 77.2090,
         city: o.location?.city || 'Delhi',
+        image: o.coverImage || 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80',
+        summary: o.description || 'Skill-based volunteer mobilization drive.',
         locationType: o.locationType,
-        slotsLeft: o.availableSlots - o.filledSlots,
-        orgName: o.organization?.name,
-        link: `/volunteers`,
+        slotsLeft: Math.max(0, (o.availableSlots || 10) - (o.filledSlots || 0)),
+        orgName: o.organization?.name || 'Verified NGO',
+        status: 'Recruiting Volunteers',
+        metrics: o.timeCommitment || 'Flexible Hours',
+        beneficiaries: 'Community Beneficiaries',
+        link: '/volunteers',
       })),
     ];
 

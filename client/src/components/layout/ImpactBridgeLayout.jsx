@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { NavLink, useNavigate, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { apiFetch } from '../../utils/api';
 import {
   LayoutDashboard,
   Compass,
@@ -12,10 +13,9 @@ import {
   LogOut,
   Menu,
   X,
-  ShieldCheck,
-  Heart,
   Building2,
-  FileText,
+  Home,
+  LogIn,
 } from 'lucide-react';
 
 export const ImpactBridgeLayout = ({ children, title = 'Dashboard' }) => {
@@ -23,6 +23,29 @@ export const ImpactBridgeLayout = ({ children, title = 'Dashboard' }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const loadUnread = async () => {
+      if (!user) {
+        if (active) setUnreadCount(0);
+        return;
+      }
+      try {
+        const data = await apiFetch('/stats/notifications');
+        if (active && data?.success) {
+          setUnreadCount(data.unreadCount ?? (data.notifications || []).filter((n) => !n.isRead).length);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    loadUnread();
+    return () => {
+      active = false;
+    };
+  }, [user, location.pathname]);
 
   const handleLogout = () => {
     logout();
@@ -38,51 +61,90 @@ export const ImpactBridgeLayout = ({ children, title = 'Dashboard' }) => {
     return '/donor/dashboard';
   };
 
-  const navItems = [
-    {
-      name: 'Dashboard',
-      path: getDashboardPath(),
-      icon: LayoutDashboard,
-      activePatterns: ['/dashboard', '/donor/dashboard', '/volunteer/dashboard', '/ngo/dashboard', '/admin/dashboard'],
-    },
-    {
-      name: 'Campaigns',
-      path: '/campaigns',
-      icon: Compass,
-      activePatterns: ['/campaigns'],
-    },
-    {
-      name: 'Volunteer Hub',
-      path: '/volunteers',
-      icon: Users,
-      activePatterns: ['/volunteers'],
-    },
-    {
-      name: 'Impact Updates',
-      path: '/updates',
-      icon: Megaphone,
-      activePatterns: ['/updates'],
-    },
-    {
-      name: 'Impact Map',
-      path: '/map',
-      icon: MapPin,
-      activePatterns: ['/map'],
-    },
-    {
-      name: 'Notifications',
-      path: '/notifications',
-      icon: Bell,
-      badge: 7,
-      activePatterns: ['/notifications'],
-    },
-    {
-      name: 'Profile',
-      path: '/profile',
-      icon: User,
-      activePatterns: ['/profile'],
-    },
-  ];
+  const navItems = user
+    ? [
+        {
+          name: 'Dashboard',
+          path: getDashboardPath(),
+          icon: LayoutDashboard,
+          activePatterns: ['/dashboard', '/donor/dashboard', '/volunteer/dashboard', '/ngo/dashboard', '/admin/dashboard'],
+        },
+        {
+          name: 'Campaigns',
+          path: '/campaigns',
+          icon: Compass,
+          activePatterns: ['/campaigns'],
+        },
+        {
+          name: 'Volunteer Hub',
+          path: '/volunteers',
+          icon: Users,
+          activePatterns: ['/volunteers'],
+        },
+        {
+          name: 'Verified NGOs',
+          path: '/ngos',
+          icon: Building2,
+          activePatterns: ['/ngos'],
+        },
+        {
+          name: 'Impact Updates',
+          path: '/updates',
+          icon: Megaphone,
+          activePatterns: ['/updates'],
+        },
+        {
+          name: 'Impact Map',
+          path: '/map',
+          icon: MapPin,
+          activePatterns: ['/map'],
+        },
+        {
+          name: 'Notifications',
+          path: '/notifications',
+          icon: Bell,
+          badge: unreadCount > 0 ? unreadCount : null,
+          activePatterns: ['/notifications'],
+        },
+        {
+          name: 'Profile',
+          path: '/profile',
+          icon: User,
+          activePatterns: ['/profile'],
+        },
+      ]
+    : [
+        {
+          name: 'Home',
+          path: '/',
+          icon: Home,
+          activePatterns: ['/landing'],
+        },
+        {
+          name: 'Campaigns',
+          path: '/campaigns',
+          icon: Compass,
+          activePatterns: ['/campaigns'],
+        },
+        {
+          name: 'Volunteer Hub',
+          path: '/volunteers',
+          icon: Users,
+          activePatterns: ['/volunteers'],
+        },
+        {
+          name: 'Verified NGOs',
+          path: '/ngos',
+          icon: Building2,
+          activePatterns: ['/ngos'],
+        },
+        {
+          name: 'Impact Map',
+          path: '/map',
+          icon: MapPin,
+          activePatterns: ['/map'],
+        },
+      ];
 
   return (
     <div className="min-h-screen bg-[#f3f6fa] flex text-slate-800 font-sans antialiased">
@@ -97,14 +159,13 @@ export const ImpactBridgeLayout = ({ children, title = 'Dashboard' }) => {
       {/* LEFT SIDEBAR (Dark Navy/Slate #141b2d) */}
       <aside
         className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#141b2d] text-slate-300 flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-0 max-lg:-translate-x-full'
+          sidebarOpen ? 'translate-x-0' : 'max-lg:-translate-x-full'
         } border-r border-slate-800/80 shadow-2xl lg:shadow-none`}
       >
         {/* Brand Header */}
         <div className="h-20 flex items-center justify-between px-6 border-b border-slate-800/60">
-          <NavLink to={getDashboardPath()} className="flex items-center gap-3 group">
+          <NavLink to={user ? getDashboardPath() : '/'} className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-md p-2 shrink-0 group-hover:scale-105 transition-transform">
-              {/* ImpactBridge Logo Icon */}
               <svg className="w-6 h-6 text-[#2563eb]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <circle cx="12" cy="12" r="10" />
                 <circle cx="12" cy="12" r="6" />
@@ -172,21 +233,27 @@ export const ImpactBridgeLayout = ({ children, title = 'Dashboard' }) => {
           })}
         </nav>
 
-        {/* Sidebar Footer Logged-in User Profile */}
+        {/* Sidebar Footer Logged-in User Profile or Guest Sign-In */}
         <div className="p-4 border-t border-slate-800/60 bg-[#0f1422]">
-          <NavLink to="/profile" className="flex items-center gap-3 hover:opacity-90 transition">
-            <div className="w-9 h-9 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-400 font-bold flex items-center justify-center text-sm">
-              {(user?.name || 'User').charAt(0).toUpperCase()}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-white truncate">
-                {user?.name || 'Alex Morgan'}
-              </p>
-              <p className="text-[10px] text-slate-400 truncate capitalize">
-                {user?.role || 'Donor'} Account
-              </p>
-            </div>
-          </NavLink>
+          {user ? (
+            <NavLink to="/profile" className="flex items-center gap-3 hover:opacity-90 transition">
+              <div className="w-9 h-9 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-400 font-bold flex items-center justify-center text-sm">
+                {(user.name || 'U').charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-white truncate">{user.name}</p>
+                <p className="text-[10px] text-slate-400 truncate capitalize">{user.role} Account</p>
+              </div>
+            </NavLink>
+          ) : (
+            <Link
+              to="/login"
+              className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>Sign In / Demo Portals</span>
+            </Link>
+          )}
         </div>
       </aside>
 
@@ -203,49 +270,60 @@ export const ImpactBridgeLayout = ({ children, title = 'Dashboard' }) => {
             >
               <Menu className="w-6 h-6" />
             </button>
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="hidden lg:flex p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-              title="Toggle sidebar"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-heading">
               {title}
             </h1>
           </div>
 
-          {/* Right: Notifications, User Pill & Logout */}
+          {/* Right: Notifications, User Pill & Logout (or Sign In / Register for Guests) */}
           <div className="flex items-center gap-3 sm:gap-4">
-            {/* Notification Bell with red badge */}
-            <NavLink
-              to="/notifications"
-              className="relative p-2.5 rounded-full hover:bg-slate-100 transition text-slate-600 hover:text-slate-900"
-              title="View notifications"
-            >
-              <Bell className="w-5 h-5 text-amber-500 fill-amber-400/20" />
-              <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white">
-                7
-              </span>
-            </NavLink>
+            {user ? (
+              <>
+                <NavLink
+                  to="/notifications"
+                  className="relative p-2.5 rounded-full hover:bg-slate-100 transition text-slate-600 hover:text-slate-900"
+                  title="View notifications"
+                >
+                  <Bell className="w-5 h-5 text-amber-500 fill-amber-400/20" />
+                  {unreadCount > 0 && (
+                    <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white">
+                      {unreadCount}
+                    </span>
+                  )}
+                </NavLink>
 
-            {/* Dark User Pill */}
-            <NavLink
-              to="/profile"
-              className="hidden sm:flex items-center gap-2 bg-[#141b2d] hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition shadow-xs"
-            >
-              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{user?.name || 'Alex Morgan'}</span>
-            </NavLink>
+                <NavLink
+                  to="/profile"
+                  className="hidden sm:flex items-center gap-2 bg-[#141b2d] hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition shadow-xs"
+                >
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{user.name}</span>
+                </NavLink>
 
-            {/* Red Logout Button */}
-            <button
-              onClick={handleLogout}
-              className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm hover:shadow-md cursor-pointer flex items-center gap-1.5 active:scale-95"
-            >
-              <LogOut className="w-4 h-4 sm:hidden" />
-              <span>Logout</span>
-            </button>
+                <button
+                  onClick={handleLogout}
+                  className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm hover:shadow-md cursor-pointer flex items-center gap-1.5 active:scale-95"
+                >
+                  <LogOut className="w-4 h-4 sm:hidden" />
+                  <span>Logout</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/register"
+                  className="bg-[#2563eb] hover:bg-blue-700 text-white px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm"
+                >
+                  Join Platform
+                </Link>
+              </>
+            )}
           </div>
         </header>
 

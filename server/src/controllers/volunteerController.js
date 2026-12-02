@@ -213,7 +213,7 @@ exports.applyForOpportunity = async (req, res) => {
         title: 'New Volunteer Application! 🤝',
         message: `${req.user.name} applied for "${opp.title}".`,
         type: 'application_status',
-        link: '/ngo/applications',
+        link: '/ngo/dashboard',
       });
     }
 
@@ -298,7 +298,7 @@ exports.reviewApplication = async (req, res) => {
           ? `Your application for "${application.opportunity.title}" has been approved! The NGO team is excited to have you.`
           : `Update regarding your application for "${application.opportunity.title}".`,
       type: 'application_status',
-      link: '/volunteer/applications',
+      link: '/volunteer/dashboard',
     });
 
     res.json({ success: true, application });
@@ -339,7 +339,7 @@ exports.confirmAttendance = async (req, res) => {
       title: 'Hours Confirmed & Certificate Ready! 🎖️',
       message: `${hours} hours confirmed for "${application.opportunity.title}". Certificate added to your personal impact portfolio!`,
       type: 'volunteer_confirmed',
-      link: '/volunteer/portfolio',
+      link: '/volunteer/dashboard',
     });
 
     res.json({ success: true, message: 'Volunteer attendance and hours confirmed', application });

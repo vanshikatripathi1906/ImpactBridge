@@ -21,11 +21,12 @@ export const CampaignsPage = () => {
     'Women Empowerment',
   ];
 
-  const fetchCampaigns = async () => {
+  const fetchCampaigns = async (searchOverride) => {
     setLoading(true);
     try {
       const query = new URLSearchParams();
-      if (search) query.append('search', search);
+      const term = searchOverride !== undefined ? searchOverride : search;
+      if (term) query.append('search', term);
       if (selectedCause !== 'All') query.append('cause', selectedCause);
       if (selectedStatus !== 'All') query.append('status', selectedStatus.toLowerCase());
 
@@ -46,7 +47,7 @@ export const CampaignsPage = () => {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    fetchCampaigns();
+    fetchCampaigns(search);
   };
 
   return (
@@ -55,15 +56,27 @@ export const CampaignsPage = () => {
       <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05)] border border-slate-100/80 space-y-4">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           {/* Search Input */}
-          <form onSubmit={handleSearchSubmit} className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search initiatives, causes, or locations..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
-            />
+          <form onSubmit={handleSearchSubmit} className="relative flex-1 flex gap-2">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search initiatives, causes, or locations..."
+                value={search}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearch(val);
+                  if (val === '') fetchCampaigns('');
+                }}
+                className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-4 py-2.5 rounded-2xl bg-[#2563eb] hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer shrink-0"
+            >
+              Search
+            </button>
           </form>
 
           {/* Quick Cause Filter Select */}

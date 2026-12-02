@@ -212,7 +212,7 @@ Through ImpactBridge, every single rupee donated will be tracked against physica
       donorCount: 48,
       deadline: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000),
       status: 'active',
-      coverImage: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=1200&q=80',
+      coverImage: 'https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=1200&q=80',
       location: { city: 'Barmer', state: 'Rajasthan', country: 'India', lat: 25.7532, lng: 71.4181 },
       beneficiaryGroup: '6,400 Desert Villagers & School Children',
       isFeatured: true,
@@ -249,7 +249,7 @@ Through ImpactBridge, every single rupee donated will be tracked against physica
         {
           type: 'Photo',
           title: 'Groundwater Sensor Deployment',
-          url: 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=800&q=80',
+          url: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=800&q=80',
           note: 'Field hydrologist conducting electrical resistivity survey.',
         },
       ],
@@ -272,7 +272,7 @@ Through ImpactBridge, every single rupee donated will be tracked against physica
         {
           type: 'Photo',
           title: 'Unloading Solar Panels at Barmer Central Hub',
-          url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80',
+          url: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80',
           note: 'High-efficiency mono-crystalline solar panels inspected and cleared.',
         },
         {
@@ -300,7 +300,7 @@ Through ImpactBridge, every single rupee donated will be tracked against physica
         {
           type: 'Photo',
           title: 'First Flow of Clean Water at Dhorimanna Village',
-          url: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80',
+          url: 'https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=800&q=80',
           note: 'Children celebrating first clean water flow test (TDS reduced to 110 ppm).',
         },
       ],
@@ -387,8 +387,8 @@ Through ImpactBridge, every single rupee donated will be tracked against physica
 Within 20 minutes, crystal-clear, sweet water with a TDS of 110 ppm started pouring from the community distribution taps. Local village elders who have suffered from joint pain due to high fluoride levels expressed deep gratitude to every single ImpactBridge supporter.`,
         category: 'Milestone Completion',
         photos: [
-          'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80',
         ],
         outcomeIndicators: [
           { label: 'Villagers with Clean Water Access', value: 4200, unit: 'people' },
@@ -528,7 +528,7 @@ Within 20 minutes, crystal-clear, sweet water with a TDS of 110 ppm started pour
       availableSlots: 15,
       filledSlots: 6,
       status: 'open',
-      coverImage: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80',
+      coverImage: 'https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=800&q=80',
       responsibilities: [
         'Collect clean water samples from village community taps',
         'Operate digital photometer water testing meters under supervision',
@@ -635,7 +635,7 @@ Within 20 minutes, crystal-clear, sweet water with a TDS of 110 ppm started pour
         title: 'Donation Receipt Generated 🧾',
         message: 'Receipt #RCP-2026-004419 for ₹25,000 is ready for tax exemption download.',
         type: 'donation_success',
-        link: `/donor/receipt/${don1._id}`,
+        link: '/donor/dashboard',
         isRead: true,
       },
       {
@@ -643,7 +643,7 @@ Within 20 minutes, crystal-clear, sweet water with a TDS of 110 ppm started pour
         title: 'Volunteer Certificate Issued! 🎖️',
         message: 'Asha Literacy Foundation confirmed 24 hours of service. Your verified certificate has been added to your Portfolio.',
         type: 'volunteer_confirmed',
-        link: '/volunteer/portfolio',
+        link: '/volunteer/dashboard',
         isRead: false,
       },
       {
@@ -651,7 +651,7 @@ Within 20 minutes, crystal-clear, sweet water with a TDS of 110 ppm started pour
         title: 'New Volunteer Application Received! 🤝',
         message: 'Priya Patel applied for "Water Quality Field Testing & Community Surveyor". Review and confirm her slots.',
         type: 'application_status',
-        link: '/ngo/applications',
+        link: '/ngo/dashboard',
         isRead: false,
       },
     ]);

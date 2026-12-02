@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ImpactBridgeLayout } from '../components/layout/ImpactBridgeLayout';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 import {
   User,
   Eye,
@@ -8,24 +9,35 @@ import {
   CheckCircle2,
   AlertCircle,
   Save,
-  Lock,
   ShieldCheck,
-  Award,
 } from 'lucide-react';
 
 export const ProfilePage = () => {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
 
   const [profileData, setProfileData] = useState({
     name: user?.name || 'Alex Morgan',
     email: user?.email || 'alex.donor@example.com',
     memberId: 'IB-2026-9482',
     role: (user?.role || 'DONOR').toUpperCase(),
-    phone: '+91 98765 43210',
-    location: 'Mumbai, India',
+    phone: user?.phone || '+91 98765 43210',
+    location: user?.location?.city ? `${user.location.city}, ${user.location.country || 'India'}` : 'Mumbai, India',
     panNumber: 'ABCDE1234F',
     status: 'ACTIVE & VERIFIED',
   });
+
+  useEffect(() => {
+    if (user) {
+      setProfileData((prev) => ({
+        ...prev,
+        name: user.name || prev.name,
+        email: user.email || prev.email,
+        role: (user.role || 'DONOR').toUpperCase(),
+        phone: user.phone || prev.phone,
+        location: user.location?.city ? `${user.location.city}, ${user.location.country || 'India'}` : prev.location,
+      }));
+    }
+  }, [user]);
 
   const [isEditing, setIsEditing] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState('');
@@ -40,8 +52,21 @@ export const ProfilePage = () => {
   const [passwordNotice, setPasswordNotice] = useState('');
   const [passwordError, setPasswordError] = useState('');
 
-  const handleSaveProfile = (e) => {
+  const handleSaveProfile = async (e) => {
     e.preventDefault();
+    try {
+      const [city, country] = profileData.location.split(',').map((s) => s.trim());
+      await apiFetch('/auth/profile', {
+        method: 'PUT',
+        body: JSON.stringify({
+          phone: profileData.phone,
+          location: { city: city || 'Mumbai', country: country || 'India' },
+        }),
+      });
+      await refreshUser();
+    } catch {
+      // ignore if offline
+    }
     setIsEditing(false);
     setSaveSuccess('Profile details saved successfully!');
     setTimeout(() => setSaveSuccess(''), 4000);

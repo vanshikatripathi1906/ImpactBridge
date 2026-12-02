@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Campaign = require('../models/Campaign');
 const Organization = require('../models/Organization');
 const Milestone = require('../models/Milestone');
@@ -47,7 +48,11 @@ exports.getCampaigns = async (req, res) => {
 // @desc Get single campaign with full Impact Tracker suite
 exports.getCampaignById = async (req, res) => {
   try {
-    const campaign = await Campaign.findById(req.params.id).populate('organization');
+    const idOrSlug = req.params.id;
+    const query = mongoose.Types.ObjectId.isValid(idOrSlug)
+      ? { _id: idOrSlug }
+      : { slug: idOrSlug };
+    const campaign = await Campaign.findOne(query).populate('organization');
     if (!campaign) {
       return res.status(404).json({ success: false, message: 'Campaign not found' });
     }

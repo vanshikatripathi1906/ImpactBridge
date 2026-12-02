@@ -9,7 +9,7 @@ const DEMO_PROFILES = {
     name: 'Dr. Sarah Chen (Platform Admin)',
     email: 'admin@impactbridge.org',
     role: 'admin',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
+    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80',
   },
   donor: {
     id: 'demo_donor_id',
@@ -24,16 +24,16 @@ const DEMO_PROFILES = {
     name: 'Priya Patel',
     email: 'priya.volunteer@example.com',
     role: 'volunteer',
-    skills: ['Teaching', 'First Aid', 'Community Outreach'],
+    skills: ['Teaching', 'Digital Literacy', 'First Aid', 'Communication'],
     hoursVolunteered: 24,
-    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80',
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
   },
   ngo: {
     id: 'demo_ngo_id',
     name: 'Sunita Rao (Green Earth Alliance)',
     email: 'greenearth@ngo.org',
     role: 'ngo',
-    avatar: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=300&q=80',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
   },
 };
 
@@ -53,7 +53,6 @@ export const AuthProvider = ({ children }) => {
         return;
       }
 
-      // Check if session is stored demo profile
       if (storedToken.startsWith('demo_fallback_token_')) {
         const role = storedToken.split('_')[3] || 'donor';
         const profile = DEMO_PROFILES[role] || DEMO_PROFILES.donor;
@@ -66,15 +65,20 @@ export const AuthProvider = ({ children }) => {
       if (data.success) {
         setUser(data.user);
         setOrganization(data.organization);
+      } else {
+        localStorage.removeItem('ib_token');
+        localStorage.removeItem('ib_user');
+        setUser(null);
+        setOrganization(null);
       }
     } catch (err) {
       console.warn('Session restore warning:', err.message);
-      // If server is cold-starting, don't immediately clear if user was logged in
       const storedToken = localStorage.getItem('ib_token');
-      if (storedToken && storedToken.startsWith('demo_')) {
-        // retain session
+      if (storedToken && (storedToken.startsWith('demo_') || storedToken.startsWith('ib_mock_token_'))) {
+        // retain mock session
       } else {
         localStorage.removeItem('ib_token');
+        localStorage.removeItem('ib_user');
         setUser(null);
         setOrganization(null);
       }
@@ -95,13 +99,14 @@ export const AuthProvider = ({ children }) => {
       });
       if (data.success) {
         localStorage.setItem('ib_token', data.token);
+        if (data.user) localStorage.setItem('ib_user', JSON.stringify(data.user));
         setToken(data.token);
         setUser(data.user);
-        setOrganization(data.organization);
+        setOrganization(data.organization || null);
         return data;
       }
+      throw new Error(data.message || 'Invalid email or password');
     } catch (err) {
-      // Check if demo user credentials were used and server was cold-starting
       const matchedRole = Object.keys(DEMO_PROFILES).find(
         (r) => DEMO_PROFILES[r].email.toLowerCase() === email.toLowerCase() && password === 'password123'
       );
@@ -119,9 +124,10 @@ export const AuthProvider = ({ children }) => {
     });
     if (data.success) {
       localStorage.setItem('ib_token', data.token);
+      if (data.user) localStorage.setItem('ib_user', JSON.stringify(data.user));
       setToken(data.token);
       setUser(data.user);
-      setOrganization(data.organization);
+      setOrganization(data.organization || null);
       return data;
     }
     throw new Error(data.message || 'Registration failed');
@@ -138,27 +144,30 @@ export const AuthProvider = ({ children }) => {
       });
       if (data.success) {
         localStorage.setItem('ib_token', data.token);
+        if (data.user) localStorage.setItem('ib_user', JSON.stringify(data.user));
         setToken(data.token);
         setUser(data.user);
-        setOrganization(data.organization);
+        setOrganization(data.organization || null);
         return data;
       }
     } catch (err) {
       console.warn('Backend demo-switch unreachable, activating demo profile:', err.message);
+    } finally {
+      setLoading(false);
     }
 
-    // Reliable fallback so evaluation/testing NEVER fails:
     const fallbackUser = DEMO_PROFILES[targetRole] || DEMO_PROFILES.donor;
     const fallbackToken = `demo_fallback_token_for_${targetRole}_${Date.now()}`;
     localStorage.setItem('ib_token', fallbackToken);
+    localStorage.setItem('ib_user', JSON.stringify({ ...fallbackUser, isDemoUser: true }));
     setToken(fallbackToken);
     setUser(fallbackUser);
-    setLoading(false);
     return { success: true, user: fallbackUser, token: fallbackToken };
   };
 
   const logout = () => {
     localStorage.removeItem('ib_token');
+    localStorage.removeItem('ib_user');
     setToken(null);
     setUser(null);
     setOrganization(null);

@@ -1,18 +1,11 @@
 import React, { useState } from 'react';
 import { ImpactBridgeLayout } from '../components/layout/ImpactBridgeLayout';
 import {
-  Megaphone,
   User,
-  Calendar,
   Plus,
   X,
-  CheckCircle2,
-  ExternalLink,
-  ShieldCheck,
-  Search,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { Link } from 'react-router-dom';
 
 export const ImpactUpdatesPage = () => {
   const { user } = useAuth();

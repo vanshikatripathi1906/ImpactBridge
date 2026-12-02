@@ -65,7 +65,7 @@ exports.createDonation = async (req, res) => {
       title: 'Donation Confirmed! 🎉',
       message: `Your contribution of ₹${Number(amount).toLocaleString('en-IN')} to "${campaign.title}" was successful. Receipt #${receiptNumber} generated.`,
       type: 'donation_success',
-      link: `/donor/receipt/${donation._id}`,
+      link: '/donor/dashboard',
     });
 
     // In-app notification to NGO

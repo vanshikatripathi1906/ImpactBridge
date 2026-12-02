@@ -1,16 +1,15 @@
 import React from 'react';
 import { Users, MapPin, Calendar, Clock, Sparkles, ShieldCheck, CheckCircle } from 'lucide-react';
 
-export const VolunteerCard = ({ opportunity, onApply, hasApplied }) => {
+export const VolunteerCard = ({ opportunity, onApply, hasApplied, isApplied }) => {
+  const alreadyApplied = Boolean(hasApplied || isApplied);
   const {
-    _id,
     title,
     organization,
     causeArea,
     requiredSkills = [],
     locationType,
     location,
-    startDate,
     timeCommitment,
     availableSlots = 10,
     filledSlots = 0,
@@ -124,16 +123,16 @@ export const VolunteerCard = ({ opportunity, onApply, hasApplied }) => {
 
           <button
             onClick={() => onApply(opportunity)}
-            disabled={hasApplied || slotsLeft === 0}
+            disabled={alreadyApplied || slotsLeft === 0}
             className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-              hasApplied
+              alreadyApplied
                 ? 'bg-slate-100 text-slate-500 cursor-not-allowed'
                 : slotsLeft === 0
                 ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                 : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs hover:shadow-md shadow-emerald-600/20'
             }`}
           >
-            {hasApplied ? (
+            {alreadyApplied ? (
               <>
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Applied Successfully</span>
